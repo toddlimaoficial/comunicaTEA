@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>ComunicaTEA - Login</title>
+    <link rel="stylesheet" href="{% static 'front.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo com animação -->
+        <div class="logo-placeholder">LOGO</div>
+
+        <h2>Bem-vindo ao ComunicaTEA</h2>
+        <p>Sua voz em um aplicativo</p>
+
+        <input type="email" placeholder="E-mail">
+        <input type="password" placeholder="Digite a senha">
+
+        <button class="btn-red">Continuar</button>
+
+        <div class="divider">Ou</div>
+
+        <!-- Botão Facebook com logo -->
+        <button class="btn-facebook">
+            <span class="icon">📘</span> Continuar com o Facebook
+        </button>
+
+        <!-- Botão Google com logo -->
+        <button class="btn-google">
+            <span class="icon">🌐</span> Continuar com o Google
+        </button>
+
+        <!-- Link pequeno extra opcional -->
+        <button onclick="window.location.href='/cadastro/';">
+        Criar conta nova
+        </button>
+
+<script src="{% static 'home.js' %}"></script>
+</body>
+</html>

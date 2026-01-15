@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComunicaTEA - Cadastro Completo</title>
+    <link rel="stylesheet" href="{% static 'front.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo-placeholder">LOGO</div>
+
+        <h2>Criar Conta</h2>
+        <p>Preencha os dados do responsável e da criança</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: red; font-size: 13px;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'cadastro' %}">
+            {% csrf_token %}
+            
+            <label for="nome_resp">Nome completo do responsável</label>
+            <input type="text" name="nome_resp" id="nome_resp" required>
+
+            <label for="nasc_resp">Data de nascimento do responsável</label>
+            <input type="date" name="nasc_resp" id="nasc_resp" required>
+
+            <label for="nome_crianca">Nome completo da criança</label>
+            <input type="text" name="nome_crianca" id="nome_crianca" required>
+
+            <label for="idade_crianca">Idade da criança</label>
+            <input type="number" name="idade_crianca" id="idade_crianca" required>
+
+            <label for="grau_tea">Grau de TEA (1 a 5)</label>
+            <select name="grau_tea" id="grau_tea">
+                <option value="1">Grau 1</option>
+                <option value="2">Grau 2</option>
+                <option value="3">Grau 3</option>
+                <option value="4">Grau 4</option>
+                <option value="5">Grau 5</option>
+            </select>
+
+            <label for="email">E-mail para login</label>
+            <input type="email" name="email" id="email" required>
+
+            <label for="senha">Senha</label>
+            <input type="password" name="senha" id="senha" required>
+
+            <label for="senha_confirm">Repetir senha</label>
+            <input type="password" name="senha_confirm" id="senha_confirm" required>
+
+            <button type="submit" class="btn-red">Finalizar Cadastro</button>
+        </form>
+
+        <button onclick="window.location.href='/';" class="create" style="background:none; border:none; color:#1877f2; margin-top:15px;">
+            Voltar para o Login
+        </button>
+    </div>
+
+</body>
+</html>
