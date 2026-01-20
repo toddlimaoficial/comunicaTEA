@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Personalizar Cards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lexend', sans-serif; }
+        .card-checkbox:checked + .card-content { border-color: #2bcdee; background-color: #f0faff; }
+    </style>
+</head>
+<body class="bg-gray-100 flex justify-center">
+
+    <div class="w-full max-w-[430px] min-h-screen bg-white shadow-xl flex flex-col relative">
+        
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-2">
+                <h1 class="text-xl font-bold text-[#101f22]">Personalizar Cards</h1>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-500">
+                    <input type="checkbox" id="selecionar-tudo" class="rounded border-gray-300">
+                    <label for="selecionar-tudo">Tudo</label>
+                </div>
+            </div>
+            <p class="text-sm text-gray-400">Escolha as imagens para a Tea usar</p>
+        </div>
+
+        <form id="pecsForm" class="grid grid-cols-2 gap-4 px-6 pb-32">
+            {% csrf_token %}
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="comer" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/comer.jpg' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Comer</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="banho" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/banho.jpg' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Banho</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="lavar_as_maos" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/lavar_as_maos.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Lavar as Mãos</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="brincar" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/brincar.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Brincar</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="dormir" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/dormir.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Dormir</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="sono" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/sono.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Sono</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="dor" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/dor.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Dor</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="feliz" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/feliz.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Feliz</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="triste" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/triste.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Triste</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="zangado" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/zangado.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Zangado</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="preguica" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/preguica.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Preguiça</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="sim" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/sim.jpg' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Sim</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="troca_de_roupa" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/troca_de_roupa.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Troca de Roupa</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="agua" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/agua.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Água</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="animado" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/animado.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Animado</span>
+                </div>
+            </label>
+
+            <label class="relative cursor-pointer">
+                <input type="checkbox" name="cards_selecionados" value="banheiro" class="hidden card-checkbox">
+                <div class="card-content border-2 border-transparent rounded-2xl p-2 shadow-sm bg-white transition-all">
+                    <img src="{% static 'images/banheiro.png' %}" class="w-full aspect-square object-contain mb-2">
+                    <span class="block text-center text-[10px] font-bold text-[#101f22] uppercase">Banheiro</span>
+                </div>
+            </label>
+
+            <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] p-6 bg-white/80 backdrop-blur-md z-40">
+                <button type="submit" class="w-full bg-[#2bcdee] text-white py-4 rounded-full font-bold text-lg shadow-lg hover:scale-[1.02] transition-transform uppercase">
+                    Terminar
+                </button>
+            </div>
+        </form>
+
+        <div id="modal-sucesso" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 px-6">
+            <div class="bg-white w-full max-w-[350px] rounded-[40px] p-8 text-center shadow-2xl border border-gray-100">
+                <div class="w-24 h-24 bg-[#2bcdee] rounded-full mx-auto mb-6 flex items-center justify-center shadow-inner">
+                    <img src="{% static 'images/animado.png' %}" class="w-16 h-16 object-contain">
+                </div>
+                <h2 class="text-[#101f22] text-2xl font-bold mb-3">Tudo pronto!</h2>
+                <p class="text-gray-500 text-sm leading-relaxed mb-8">
+                    Suas imagens foram salvas com sucesso. Agora o <b>Teo</b> está pronto para ajudar na comunicação!
+                </p>
+                <button type="button" onclick="irParaDashboard()" class="block w-full border-2 border-[#2bcdee] text-[#2bcdee] py-3 rounded-full font-bold text-sm uppercase">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('pecsForm');
+        const modalSucesso = document.getElementById('modal-sucesso');
+        const selecionarTudo = document.getElementById('selecionar-tudo');
+        const checkboxes = document.querySelectorAll('.card-checkbox');
+
+        if (selecionarTudo) {
+            selecionarTudo.addEventListener('change', function() {
+                checkboxes.forEach(cb => {
+                    cb.checked = selecionarTudo.checked;
+                });
+            });
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const selecionados = document.querySelectorAll('.card-checkbox:checked').length;
+
+            if (selecionados < 3) {
+                alert("Por favor, selecione pelo menos 3 cards.");
+                return;
+            }
+
+            const formData = new FormData(form);
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    modalSucesso.classList.remove('hidden');
+                } else {
+                    alert("Erro ao salvar. Tente novamente.");
+                }
+            });
+        });
+    });
+
+    function irParaDashboard() {
+        window.location.href = '/dashboard/';
+    }
+</script>
+
+</body>
+</html>

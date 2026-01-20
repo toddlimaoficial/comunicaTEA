@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <title>Painel da Tea</title>
+    <style>
+        body { font-family: 'Lexend', sans-serif; }
+        
+        .teo-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .teo-blink {
+            animation: blink 4s infinite;
+        }
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0.3; }
+        }
+
+        .zoom-in { 
+            animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; 
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Acréscimo: Estilo do Menu Lateral Interno */
+        #menu-lateral {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #menu-lateral.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-[#f6f8f8] flex justify-center items-start min-h-screen">
+
+    <div class="w-full max-w-[430px] min-h-screen bg-[#f0faff] shadow-2xl flex flex-col p-6 relative overflow-hidden">
+        
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-4">
+                <div class="teo-float">
+                    <div class="w-14 h-14 bg-[#2bcdee] rounded-full flex items-center justify-center shadow-md relative border-2 border-white overflow-hidden">
+                        <span class="material-symbols-outlined text-white text-4xl absolute -bottom-0.5 teo-blink">face_6</span>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-[#101f22] text-xl font-bold">Painel do Teo</h1>
+                    <p class="text-gray-400 text-xs">Toque para comunicar</p>
+                </div>
+            </div>
+
+            <button onclick="toggleMenu()" class="text-[#101f22] p-1">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            {% for card in cards %}
+            <div onclick="expandirCard(this, '{{ card }}')" class="bg-white border-2 border-transparent rounded-[32px] p-3 text-center shadow-sm active:scale-95 transition-all cursor-pointer">
+                
+                <div class="bg-[#2bcdee]/10 rounded-2xl overflow-hidden mb-3 aspect-square flex items-center justify-center">
+                    <img src="/static/images/{{ card|lower }}.png" 
+                        alt="{{ card }}" 
+                        class="w-full h-full object-contain img-card-origem"
+                        onerror="this.onerror=null; this.src.includes('lavar') ? this.src='/static/images/lavar_as_maos.png' : this.src='/static/images/{{ card|lower }}.jpg';">
+                </div>
+                <p class="font-bold text-[#101f22] uppercase text-[10px] tracking-wider">
+                    {{ card }}
+                </p>
+            </div>
+            {% empty %}
+            <div class="col-span-2 text-center py-20">
+                <p class="text-gray-400">Nenhum card selecionado.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <a href="{% url 'salvar_pecs' %}" class="mt-auto pt-8 text-center text-[#2bcdee] text-sm font-bold uppercase tracking-widest hover:underline">
+            + Configurar novos cards
+        </a>
+
+        <div id="overlay-menu" onclick="toggleMenu()" class="hidden absolute inset-0 bg-black/30 backdrop-blur-sm z-40"></div>
+        <div id="menu-lateral" class="absolute top-0 right-0 h-full w-[280px] bg-white z-50 shadow-2xl p-6 flex flex-col">
+            <div class="flex justify-end mb-8">
+                <button onclick="toggleMenu()" class="text-gray-400">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-6">
+                <a href="{% url 'cadastro' %}" class="flex items-center gap-4 text-[#101f22] font-semibold p-2 hover:bg-gray-50 rounded-xl transition-colors">
+    <span class="material-symbols-outlined">person</span> Editar Perfil
+</a>
+                <a href="{% url 'salvar_pecs' %}" class="flex items-center gap-4 text-[#101f22] font-semibold">
+                    <span class="material-symbols-outlined">dashboard_customize</span> PECS Escolhidos
+                </a>
+                <a href="#" class="flex items-center gap-4 text-[#101f22] font-semibold">
+                    <span class="material-symbols-outlined">lock_reset</span> Trocar Senha
+                </a>
+                <hr class="border-gray-100">
+                <a href="{% url 'logout_view' %}" class="flex items-center gap-4 text-red-500 font-bold">
+                    <span class="material-symbols-outlined">logout</span> Sair
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-foco" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-[60] flex items-center justify-center p-6">
+        <div id="card-expandido" class="bg-white rounded-[40px] p-6 w-full max-w-[350px] text-center shadow-2xl">
+            <div class="bg-[#2bcdee]/10 rounded-[32px] overflow-hidden mb-6 aspect-square flex items-center justify-center">
+                <img id="img-foco" src="" class="w-full h-full object-contain">
+            </div>
+            <h2 id="texto-foco" class="text-[#101f22] text-2xl font-bold uppercase tracking-widest"></h2>
+        </div>
+    </div>
+
+    <script>
+        // Função para abrir/fechar o menu
+        function toggleMenu() {
+            const menu = document.getElementById('menu-lateral');
+            const overlay = document.getElementById('overlay-menu');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        function expandirCard(elemento, nome) {
+            const modal = document.getElementById('modal-foco');
+            const cardInner = document.getElementById('card-expandido');
+            const imgFoco = document.getElementById('img-foco');
+            const textoFoco = document.getElementById('texto-foco');
+            
+            const srcImagem = elemento.querySelector('.img-card-origem').src;
+            
+            imgFoco.src = srcImagem;
+            textoFoco.innerText = nome.replace(/_/g, ' ');
+            
+            modal.classList.remove('hidden');
+            
+            // Força a reinicialização da animação zoom-in
+            cardInner.classList.remove('zoom-in');
+            void cardInner.offsetWidth; 
+            cardInner.classList.add('zoom-in');
+
+            const msg = new SpeechSynthesisUtterance(nome.replace(/_/g, ' '));
+            msg.lang = 'pt-BR';
+            msg.rate = 0.9;
+            window.speechSynthesis.speak(msg);
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 2500);
+        }
+
+        document.getElementById('modal-foco').addEventListener('click', function() {
+            this.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

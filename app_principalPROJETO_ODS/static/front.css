@@ -1,178 +1,102 @@
-/* Configuração base */
+/* Configurações de Cores e Fontes */
+:root {
+    --primary: #2bcdee;
+    --background-light: #f6f8f8;
+    --text-dark: #101f22;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Lexend', sans-serif;
+    background-color: var(--background-light);
+    margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    margin: 0;
-    background: #ffffff;
-    color: #111;
 }
 
-/* Container geral */
-.container {
-    width: 350px;
+/* Efeito de pontilhado no fundo */
+.bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#2bcdee22 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: -20;
+}
+
+/* ANIMACÃO DO MASCOTE (FLUTUAR) */
+.teo-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ANIMACÃO DOS OLHOS (PISCAR) */
+.teo-blink {
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+}
+
+/* BOTÃO COM EFEITO DE PREENCHIMENTO */
+.btn-teo-animado {
+    width: 100%;
+    background: transparent;
+    color: var(--primary);
+    padding: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 2px solid var(--primary);
+    border-radius: 9999px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease, transform 0.25s ease;
+    z-index: 1;
+    display: block;
     text-align: center;
-    padding: 20px;
+    margin-top: 10px;
 }
 
-/* Entrada: logo gigante cobrindo tudo, depois encolhe */
-.logo-placeholder {
-    width: 350px;
-    height: 60px;
-    background: #ff0000;
-    border-radius: px;
-    margin: 0 auto 15px auto;
+.btn-teo-animado::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; width: 0%; height: 100%;
+    background: var(--primary);
+    z-index: -1;
+    transition: width 0.4s ease;
+}
+
+.btn-teo-animado:hover { color: white; }
+.btn-teo-animado:hover::before { width: 100%; }
+.btn-teo-animado:active { transform: scale(0.95); }
+
+.btn-social {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 14px;
+    border-radius: 9999px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-bottom: 12px;
+}
+
+a.btn-teo-animado {
+    text-decoration: none;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 12px;
-    color: #555;
-
-    /* animação dupla: entrada → pulso infinito */
-    animation:
-        splash 1.4s ease-out forwards,   /* animação inicial */
-        pulse 2.5s ease-in-out infinite  /* animação contínua */
-        1.4s;                            /* começa após o splash */
 }
-
-/* Splash: começa gigante e ocupa a tela inteira */
-@keyframes splash {
-    0% {
-        transform: scale(15);    /* MUITO grande */
-        opacity: 1;
-    }
-    70% {
-        transform: scale(1.1);   /* passa um pouquinho do tamanho final */
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1);     /* volta ao normal */
-        opacity: 1;
-    }
-}
-
-/* Pulso suave infinito */
-@keyframes pulse {
-    0%   { transform: scale(1); }
-    50%  { transform: scale(1.06); }
-    100% { transform: scale(1); }
-}
-
-
-/* Inputs */
-input {
-    width: 95%;
-    padding: 12px;
-    margin: 6px 0;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 14px;
-}
-
-/* Botões - estilo geral */
-button {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    font-size: 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
-
-    /* animação suave */
-    transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-/* Animação ao passar o mouse */
-button:hover {
-    transform: scale(1.05);  /* cresce 5% */
-    opacity: 0.9;
-}
-
-/* Animação ao clicar (afunda um pouquinho) */
-button:active {
-    transform: scale(0.97);
-}
-
-/* Botão vermelho */
-.btn-red {
-    background: #e50914;
-    color: white;
-}
-
-/* Facebook */
-.btn-facebook {
-    background: #1877f2;
-    color: white;
-}
-
-/* Google */
-.btn-google {
-    background: #4285f4;
-    color: white;
-}
-
-/* Divisor */
-.divider {
-    margin: 15px 0;
-    font-size: 14px;
-    color: #555;
-}
-
-/* Termos */
-.terms {
-    font-size: 11px;
-    color: #777;
-    margin-top: 15px;
-}
-
-/* Criar conta */
-.create {
-    display: block;
-    margin-top: 10px;
-    color: #1877f2;
-    text-decoration: none;
-}
-
-/* ===========================================================
-   AJUSTE PARA TELAS MAIORES (DESKTOP)
-   -----------------------------------------------------------
-   Este bloco só será ativado se a tela tiver MAIS de 600px.
-   Como o app foi feito para celular, isso evita que ele fique
-   esticado ou estranho quando aberto no notebook/PC/tablet.
-   =========================================================== */
-@media (min-width: 600px) {
-    body {
-        justify-content: center;    /* Mantém o conteúdo centralizado */
-        align-items: flex-start;    /* Evita que o app fique esmagado */
-        padding-top: 50px;          /* Dá um respiro no topo */
-    }
-}
-  /* ===== Página de Cadastro ===== */
-
-label {
-    display: block;
-    text-align: left;
-    margin: 8px 0 4px;
-    font-size: 14px;
-    color: #444;
-}
-
-/* Inputs do cadastro */
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-/* Textarea maior */
-textarea {
-    height: 80px;
-    resize: none;
-}
-

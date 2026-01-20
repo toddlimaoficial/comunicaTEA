@@ -1,0 +1,84 @@
+:root {
+    --primary: #2bcdee;
+    --text-dark: #101f22;
+}
+
+.bg-pattern {
+    background-image: radial-gradient(#2bcdee22 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.pecs-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.pecs-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.pecs-card:has(input:checked) {
+    border-color: var(--primary);
+    background-color: #f0fbfe;
+}
+
+.pecs-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin-bottom: 10px;
+}
+
+.card-label {
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.pecs-checkbox {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+}
+
+/* Botão TERMINAR com animação de preenchimento */
+.btn-teo-animado {
+    width: 100%;
+    background: transparent;
+    color: var(--primary);
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border: 3px solid var(--primary);
+    border-radius: 9999px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+    z-index: 1;
+}
+
+.btn-teo-animado::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; width: 0%; height: 100%;
+    background: var(--primary);
+    z-index: -1;
+    transition: width 0.4s ease;
+}
+
+.btn-teo-animado:hover { color: white; }
+.btn-teo-animado:hover::before { width: 100%; }

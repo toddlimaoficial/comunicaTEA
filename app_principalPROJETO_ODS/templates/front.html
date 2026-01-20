@@ -1,42 +1,92 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <title>ComunicaTEA - Login</title>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ComunicaTEA - Entrar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{% static 'front.css' %}">
 </head>
-<body>
 
-    <div class="container">
-        <!-- Logo com animação -->
-        <div class="logo-placeholder">LOGO</div>
+<body class="bg-[#f6f8f8] min-h-screen flex flex-col items-center justify-center">
+    <div class="bg-pattern"></div>
 
-        <h2>Bem-vindo ao ComunicaTEA</h2>
-        <p>Sua voz em um aplicativo</p>
+    <div class="relative w-full max-w-[480px] flex flex-col px-6 py-8">
+        
+        <div class="flex flex-col items-center mb-6 teo-float">
+            <div class="relative">
+                <div class="w-28 h-28 bg-[#2bcdee] rounded-full flex items-center justify-center shadow-lg relative border-4 border-white overflow-hidden">
+                    <span class="material-symbols-outlined text-white text-7xl absolute -bottom-1 teo-blink">face_6</span>
+                </div>
+            </div>
+        </div>
 
-        <input type="email" placeholder="E-mail">
-        <input type="password" placeholder="Digite a senha">
+        <div class="text-center mb-8">
+            <h1 class="text-[#101f22] text-3xl font-bold mb-2">ComunicaTEA</h1>
+            <div class="bg-white py-2 px-6 rounded-2xl shadow-sm border border-gray-100 inline-block">
+                <p class="text-[#101f22]/80 text-sm font-medium">
+                    Olá! Eu sou a <span class="text-[#2bcdee] font-bold">Tea</span>, vamos conversar?
+                </p>
+            </div>
+        </div>
 
-        <button class="btn-red">Continuar</button>
+        <div class="bg-white p-6 rounded-[32px] shadow-xl border border-gray-100 w-full mb-6">
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-4 p-3 rounded-2xl bg-red-50 text-red-500 text-xs font-bold text-center border border-red-100">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
 
-        <div class="divider">Ou</div>
+            <form method="POST" action="{% url 'login' %}" class="space-y-4">
+            {% csrf_token %}
+                <div class="flex flex-col gap-1">
+                    <label class="text-[#101f22] text-xs font-semibold ml-4 uppercase">E-mail</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#2bcdee]/60">mail</span>
+                        <input name="email" class="w-full pl-12 pr-4 py-3 rounded-full border-none bg-[#f6f8f8] focus:ring-2 focus:ring-[#2bcdee]" placeholder="Seu e-mail" type="email" required/>
+                    </div>
+                </div>
 
-        <!-- Botão Facebook com logo -->
-        <button class="btn-facebook">
-            <span class="icon">📘</span> Continuar com o Facebook
-        </button>
+                <div class="flex flex-col gap-1">
+                    <label class="text-[#101f22] text-xs font-semibold ml-4 uppercase">Senha</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#2bcdee]/60">lock</span>
+                        <input name="senha" class="w-full pl-12 pr-4 py-3 rounded-full border-none bg-[#f6f8f8] focus:ring-2 focus:ring-[#2bcdee]" placeholder="••••••••" type="password" required/>
+                    </div>
+                </div>
 
-        <!-- Botão Google com logo -->
-        <button class="btn-google">
-            <span class="icon">🌐</span> Continuar com o Google
-        </button>
+                <button type="submit" class="btn-teo-animado w-full">Entrar</button>
+            </form>
 
-        <!-- Link pequeno extra opcional -->
-        <button onclick="window.location.href='/cadastro/';">
-        Criar conta nova
-        </button>
+            <div class="mt-6 text-center">
+                <p class="text-[#101f22]/60 text-sm">
+                    Não tem uma conta? <a class="text-[#2bcdee] font-bold hover:underline" href="/cadastro/">Criar Conta</a>
+                </p>
+            </div>
 
-<script src="{% static 'home.js' %}"></script>
+            <div class="flex items-center my-6">
+                <div class="flex-grow border-t border-gray-100"></div>
+                <span class="mx-4 text-gray-400 text-xs font-bold uppercase tracking-widest">ou entre com</span>
+                <div class="flex-grow border-t border-gray-100"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button class="btn-social flex justify-center items-center py-3 rounded-full border border-gray-100 bg-[#f6f8f8] hover:bg-white transition-all">
+                    <span class="mr-2">🌐</span> Google
+                </button>
+                <button class="btn-social flex justify-center items-center py-3 rounded-full border border-gray-100 bg-[#f6f8f8] hover:bg-white transition-all">
+                    <span class="mr-2">📘</span> Facebook
+                </button>
+            </div>
+        </div>
+
+        <p class="text-center text-gray-300 text-[10px] uppercase tracking-widest font-bold">ComunicaTEA v1.0</p>
+    </div>
 </body>
 </html>

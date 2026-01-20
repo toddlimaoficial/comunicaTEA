@@ -32,6 +32,8 @@ class Perfil(models.Model):
     # Observações extras (opcional)
     observacoes = models.TextField(blank=True)
 
+    cards_escolhidos = models.TextField(null=True, blank=True) # Para salvar os nomes dos cards
+
     def __str__(self):
         return f"Perfil de {self.nome_responsavel} - Criança: {self.nome_crianca}"
 
